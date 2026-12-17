@@ -1,5 +1,5 @@
 # BuildSoftware ERP
-
+ 
 Front-end demo of the BuildSoftware ERP suite. The remote backend has been replaced by a built-in mock API
 (`src/mock`) that is seeded from `src/mock/data/db.json` and persists changes in the browser (localStorage).
 
