@@ -883,7 +883,7 @@ function StockRegister() {
         {/* Title */}
         <div className="flex items-center shrink-0">
           <h1 className="text-lg font-semibold">
-            <RedTextBadge label="Stock Register" />
+            <RedTextBadge label="Stock Ledger" />
           </h1>
           <FaFilter
             size={14}
@@ -1148,10 +1148,10 @@ function StockRegister() {
           <table key="sfg-table" className="w-full min-w-max table-auto animate-in fade-in duration-300">
             <thead className="bg-gray-200 text-gray-800 font-semibold text-xs sticky top-0 z-30 shadow-sm whitespace-nowrap">
               <tr>
-                <th className="px-2 py-2 text-left font-semibold w-[40px] sm:sticky sm:left-0 bg-gray-200 sm:z-30">S. No.</th>
-                <th className="px-2 py-2 text-left font-semibold w-[70px] sm:sticky sm:left-[40px] bg-gray-200 sm:z-30">SKU Code</th>
-                <th className="px-2 py-2 text-left font-semibold w-[170px] sm:sticky sm:left-[110px] bg-gray-200 sm:z-30">Item Name</th>
-                <th className="px-2 py-2 text-left font-semibold w-[200px] sm:sticky sm:left-[280px] bg-gray-200 sm:z-30">Description</th>
+                <th className="px-2 py-2 text-left font-semibold w-[60px] min-w-[60px] sm:sticky sm:left-0 bg-gray-200 sm:z-30">S. No.</th>
+                <th className="px-2 py-2 text-left font-semibold w-[100px] min-w-[100px] sm:sticky sm:left-[60px] bg-gray-200 sm:z-30">SKU Code</th>
+                <th className="px-2 py-2 text-left font-semibold w-[190px] min-w-[190px] sm:sticky sm:left-[160px] bg-gray-200 sm:z-30">Item Name</th>
+                <th className="px-2 py-2 text-left font-semibold w-[240px] min-w-[240px] sm:sticky sm:left-[350px] bg-gray-200 sm:z-30">Description</th>
                 <th className="px-2 py-2 text-left font-semibold w-[80px]">HSN/SAC</th>
                 <th className="px-2 py-2 text-left font-semibold w-[45px]">Type</th>
                 <th className="px-2 py-2 text-left font-semibold w-[45px]">UOM</th>
@@ -1174,14 +1174,14 @@ function StockRegister() {
                     key={item._id || `${item.SKU_Code}-${index}`}
                     className="hover:bg-gray-50 divide-x divide-gray-200 transition-colors text-xs"
                   >
-                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-white sm:z-10 w-[40px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-white sm:z-10 w-[60px] min-w-[60px]">
                       {(sfgPage - 1) * SFG_ITEMS_PER_PAGE + index + 1}
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[40px] bg-white sm:z-10 w-[70px] whitespace-normal break-words">{item.SKU_Code || "-"}</td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[110px] bg-white sm:z-10 w-[170px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-[60px] bg-white sm:z-10 w-[100px] min-w-[100px] whitespace-normal break-words">{item.SKU_Code || "-"}</td>
+                    <td className="px-1 py-1 sm:sticky sm:left-[160px] bg-white sm:z-10 w-[190px] min-w-[190px]">
                       <TrimText text={item.itemName || "-"} />
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[280px] bg-white sm:z-10 w-[200px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-[350px] bg-white sm:z-10 w-[240px] min-w-[240px]">
                       <TrimText text={item.description || "-"} />
                     </td>
                     <td className="px-1 py-1 w-[80px]">{item.hsnSac || "-"}</td>
@@ -1220,10 +1220,10 @@ function StockRegister() {
           <table key="fg-table" className="w-full min-w-max table-auto animate-in fade-in duration-300">
             <thead className="bg-gray-200 text-gray-800 font-semibold text-xs sticky top-0 z-30 shadow-sm whitespace-nowrap">
               <tr>
-                <th className="px-2 py-2 text-left font-semibold w-[40px] sm:sticky sm:left-0 bg-gray-200 sm:z-30">S. No.</th>
-                <th className="px-2 py-2 text-left font-semibold w-[70px] sm:sticky sm:left-[40px] bg-gray-200 sm:z-30">SKU Code</th>
-                <th className="px-2 py-2 text-left font-semibold w-[170px] sm:sticky sm:left-[110px] bg-gray-200 sm:z-30">Item Name</th>
-                <th className="px-2 py-2 text-left font-semibold w-[200px] sm:sticky sm:left-[280px] bg-gray-200 sm:z-30">Description</th>
+                <th className="px-2 py-2 text-left font-semibold w-[60px] min-w-[60px] sm:sticky sm:left-0 bg-gray-200 sm:z-30">S. No.</th>
+                <th className="px-2 py-2 text-left font-semibold w-[100px] min-w-[100px] sm:sticky sm:left-[60px] bg-gray-200 sm:z-30">SKU Code</th>
+                <th className="px-2 py-2 text-left font-semibold w-[190px] min-w-[190px] sm:sticky sm:left-[160px] bg-gray-200 sm:z-30">Item Name</th>
+                <th className="px-2 py-2 text-left font-semibold w-[240px] min-w-[240px] sm:sticky sm:left-[350px] bg-gray-200 sm:z-30">Description</th>
                 <th className="px-2 py-2 text-left font-semibold w-[80px]">HSN/SAC</th>
                 <th className="px-2 py-2 text-left font-semibold w-[45px]">Type</th>
                 <th className="px-2 py-2 text-left font-semibold w-[45px]">UOM</th>
@@ -1243,14 +1243,14 @@ function StockRegister() {
                     key={item._id || `${item.SKU_Code}-${index}`}
                     className="hover:bg-gray-50 divide-x divide-gray-200 transition-colors text-xs"
                   >
-                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-white sm:z-10 w-[40px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-white sm:z-10 w-[60px] min-w-[60px]">
                       {(fgPage - 1) * FG_ITEMS_PER_PAGE + index + 1}
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[40px] bg-white sm:z-10 w-[70px] whitespace-normal break-words">{item.SKU_Code || "-"}</td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[110px] bg-white sm:z-10 w-[170px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-[60px] bg-white sm:z-10 w-[100px] min-w-[100px] whitespace-normal break-words">{item.SKU_Code || "-"}</td>
+                    <td className="px-1 py-1 sm:sticky sm:left-[160px] bg-white sm:z-10 w-[190px] min-w-[190px]">
                       <TrimText text={item.itemName || "-"} />
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[280px] bg-white sm:z-10 w-[200px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-[350px] bg-white sm:z-10 w-[240px] min-w-[240px]">
                       <TrimText text={item.description || "-"} />
                     </td>
                     <td className="px-1 py-1 w-[80px]">{item.hsnSac || "-"}</td>
@@ -1280,16 +1280,16 @@ function StockRegister() {
           <table className="w-full table-fixed">
             <thead className="bg-gray-300 text-gray-800 font-semibold text-xs border-b border-gray-200 sticky top-0 z-30">
               <tr>
-                <th className="p-1 text-left font-semibold w-[40px] sm:sticky sm:left-0 bg-gray-300 sm:z-30">
+                <th className="p-1 text-left font-semibold w-[60px] min-w-[60px] sm:sticky sm:left-0 bg-gray-300 sm:z-30">
                   S. No.
                 </th>
-                <th className="p-1 text-left font-semibold w-[70px] sm:sticky sm:left-[40px] bg-gray-300 sm:z-30">
+                <th className="p-1 text-left font-semibold w-[100px] min-w-[100px] sm:sticky sm:left-[60px] bg-gray-300 sm:z-30">
                   Item Code
                 </th>
-                <th className="p-1 text-left font-semibold w-[170px] sm:sticky sm:left-[110px] bg-gray-300 sm:z-30">
+                <th className="p-1 text-left font-semibold w-[190px] min-w-[190px] sm:sticky sm:left-[160px] bg-gray-300 sm:z-30">
                   Name
                 </th>
-                <th className="p-1 text-left font-semibold w-[200px] sm:sticky sm:left-[280px] bg-gray-300 sm:z-30">
+                <th className="p-1 text-left font-semibold w-[240px] min-w-[240px] sm:sticky sm:left-[350px] bg-gray-300 sm:z-30">
                   Description
                 </th>
                 <th className="p-1 text-left font-semibold w-[80px]">
@@ -1355,16 +1355,16 @@ function StockRegister() {
                     key={item._id}
                     className="hover:bg-gray-50 divide-x divide-gray-200 transition-colors"
                   >
-                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-gray-50 sm:z-10 w-[40px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-0 bg-gray-50 sm:z-10 w-[60px] min-w-[60px]">
                       {(currentPage - 1) * itemsPerPage + i + 1}
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[40px] bg-gray-50 sm:z-10 w-[70px] whitespace-normal break-words">
+                    <td className="px-1 py-1 sm:sticky sm:left-[60px] bg-gray-50 sm:z-10 w-[100px] min-w-[100px] whitespace-normal break-words">
                       {item.itemId?.SKU_Code || "-"}
                     </td>
-                    <td className="px-1 py-1 font-normal sm:sticky sm:left-[110px] bg-gray-50 sm:z-10 w-[170px]">
+                    <td className="px-1 py-1 font-normal sm:sticky sm:left-[160px] bg-gray-50 sm:z-10 w-[190px] min-w-[190px]">
                       <TrimText text={item.itemId?.itemName || "-"} />
                     </td>
-                    <td className="px-1 py-1 sm:sticky sm:left-[280px] bg-gray-50 sm:z-10 w-[200px]">
+                    <td className="px-1 py-1 sm:sticky sm:left-[350px] bg-gray-50 sm:z-10 w-[240px] min-w-[240px]">
                       <TrimText text={item.itemId?.description || "-"} />
                     </td>
                     <td className="px-1 py-1 w-[80px]">

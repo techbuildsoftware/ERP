@@ -521,7 +521,7 @@ function CustomerOrder() {
   if (error) {
     return (
       <div className="sm:p-2" style={{ minHeight: "100vh" }}>
-        <h1 className="text-2xl font-bold mb-1"><RedTextBadge label="Customer Orders" /></h1>
+        <h1 className="text-2xl font-bold mb-1"><RedTextBadge label="Sales Orders" /></h1>
         <p className="text-red-600">Error: {error}</p>
         <p>Please check the console for details or try refreshing the page.</p>
       </div>
@@ -534,7 +534,7 @@ function CustomerOrder() {
       <div className="flex flex-wrap items-center gap-2 mb-2 relative w-full">
         {/* Title */}
         <div className="flex items-center justify-between w-full sm:w-auto shrink-0">
-          <h1 className="text-xl font-bold"><RedTextBadge label="List of Customer Orders" /></h1>
+          <h1 className="text-xl font-bold"><RedTextBadge label="Sales Orders" /></h1>
           <FaFilter
             size={16}
             className="block sm:hidden cursor-pointer text-gray-500 ml-2"

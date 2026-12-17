@@ -29,7 +29,7 @@ function ConsumableIndent() {
       {/* Header and Tabs Section in a Single Row */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4 relative w-full pt-2">
         <div className="sm:absolute left-0">
-          <RedTextBadge label="Consumable Indent" />
+          <RedTextBadge label="Consumables" />
         </div>
         
         <div className="flex justify-center z-10">

@@ -229,7 +229,7 @@ function FGMaster() {
         {/* Title */}
         <div className="flex items-center justify-between w-full sm:w-auto shrink-0">
           <h1 className="text-2xl font-bold">
-            <RedTextBadge label="Finished Goods (FG)" />{" "}
+            <RedTextBadge label="Finished Goods" />{" "}
             <span className="text-sm">({pagination.totalItems})</span>
           </h1>
           <FaFilter

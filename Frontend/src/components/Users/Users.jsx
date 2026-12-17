@@ -210,7 +210,7 @@ const Users = () => {
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-3 sm:mb-3 relative">
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
-            <RedTextBadge label="All Users" />{" "}
+            <RedTextBadge label="Team Members" />{" "}
             <span className="text-sm font-semibold text-gray-500">({users.length})</span>
           </h1>
           <FaFilter

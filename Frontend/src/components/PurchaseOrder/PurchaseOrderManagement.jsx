@@ -415,7 +415,7 @@ function PurchaseOrderManagement() {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <FileText size={20} />
-            <RedTextBadge label="Purchase Order Management" />
+            <RedTextBadge label="Order Manager" />
           </h1>
           <FaFilter
             size={18}

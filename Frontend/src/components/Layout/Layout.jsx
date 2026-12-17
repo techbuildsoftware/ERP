@@ -1,3 +1,4 @@
+import ErrorBoundary from "./ErrorBoundary";
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
@@ -116,7 +117,7 @@ const Layout = ({ children }) => {
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+        <main className="flex-1 w-full max-w-full overflow-x-hidden"><ErrorBoundary>{children}</ErrorBoundary></main>
 
         {/* Premium Footer */}
         <footer className="text-slate-500 py-2 px-3 text-center sm:text-right mt-auto">

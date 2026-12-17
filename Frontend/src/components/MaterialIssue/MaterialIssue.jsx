@@ -97,7 +97,7 @@ const MaterialIssue = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <Package size={20} />
-            <RedTextBadge label="Material Issue" />
+            <RedTextBadge label="Material Requests" />
           </h1>
           <FaFilter
             size={18}
@@ -322,7 +322,7 @@ const MaterialIssue = () => {
                   <td className="px-2 py-1">
                     <div className="flex items-center justify-center">
                       <Link
-                        to={`/material-issue/${item.productionPlanId?.productionId}/${item._id}`}
+                        to={`/material-issue/${encodeURIComponent(item.productionPlanId?.productionId)}/${item._id}`}
                         className="text-blue-600 hover:text-blue-800 rounded-full hover:bg-blue-50 p-0.5 transition-all"
                       >
                         <SquareArrowOutUpRight size={13} />

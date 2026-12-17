@@ -3,7 +3,7 @@
 import seed from "./data/db.json";
 
 const KEY = "bsw_demo_db_v1";
-const SEED_VERSION = "2026-12-17.1";
+const SEED_VERSION = "2026-12-17.4";
 
 let db = null;
 
@@ -15,7 +15,7 @@ export function getDb() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.__v === SEED_VERSION) {
+      if (parsed && parsed.__v === SEED_VERSION && Object.keys(seed).every((k) => !Array.isArray(seed[k]) || Array.isArray(parsed[k]))) {
         db = parsed;
         return db;
       }

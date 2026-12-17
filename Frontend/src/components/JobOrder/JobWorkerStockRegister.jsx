@@ -60,7 +60,7 @@ const JobWorkerStockRegister = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
             <FaWarehouse size={20} />
-            <RedTextBadge label="Job Worker Stock Register" />
+            <RedTextBadge label="Vendor-held Stock" />
           </h1>
           <FaFilter
             size={18}

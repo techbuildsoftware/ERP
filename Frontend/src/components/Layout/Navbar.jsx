@@ -4,8 +4,10 @@ import { FaChevronDown, FaSignOutAlt, FaSyncAlt } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import logo from "../../assets/horLogoTp.png";
+import { NAV_LABELS } from "../../utils/navLabels";
 
 const titleFromPath = (path) =>
+  NAV_LABELS["/" + path.split("/").filter(Boolean)[0]] ||
   path
     .split("/")
     .filter(Boolean)[0]

@@ -186,18 +186,18 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
     const gradientClass = gradients[index % gradients.length];
 
     if (isActive) {
-      return `bg-gradient-to-br ${gradientClass} text-white`;
+      return "bg-blue-600 text-white";
     }
 
-    return "bg-white/10 text-slate-200";
+    return "bg-slate-100 text-slate-500";
   };
 
   // Menu background gradient
   const getMenuBackground = (isActive = false) => {
     if (isActive) {
-      return "bg-white/10 border-l-2 !border-l-sky-400";
+      return "bg-blue-50 text-blue-700";
     }
-    return "hover:bg-white/5";
+    return "hover:bg-slate-50";
   };
 
   // Get menu color index based on label
@@ -216,198 +216,73 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
   // Memoized menu items based on role
   const menuItems = useMemo(() => {
     const baseItems = [
-        {
-          route: "/dashboard",
-          icon: <RiDashboardHorizontalFill size={15} />,
-          label: "Dashboard",
-          exact: true,
-        },
-        {
-          icon: <MdInventory size={15} />,
-          label: "Inventory",
-          tMenuName: "inventory",
-          children: [
-            {
-              route: "/stock-register",
-              icon: <MdInventory size={13} />,
-              label: "Stock Register",
-            },
-            {
-              route: "/stock-reconciliation",
-              icon: <FaEdit size={13} />,
-              label: "Stock Recon.",
-            },
-            {
-              route: "/material-inward",
-              icon: <RiFolderReceivedFill size={13} />,
-              label: "Material Inward",
-            },
-            {
-              route: "/material-issue",
-              icon: <Anvil size={13} />,
-              label: "Material Issue",
-            },
-            {
-              route: "/material-issue-list",
-              icon: <ListTree size={13} />,
-              label: "Mat. Issued History",
-            },
-            {
-              route: "/iqc",
-              icon: <PackageCheck size={13} />,
-              label: "IQC",
-            },
-            {
-              route: "/job-worker-stock-register",
-              icon: <FaWarehouse size={13} />,
-              label: "Job Work Stock",
-            },
-            {
-              route: "/vendor-item-inventory",
-              icon: <FaWarehouse size={13} />,
-              label: "Vendor Excess",
-            },
-            {
-              route: "/consumable-indent",
-              icon: <FaWarehouse size={13} />,
-              label: "Consumable Indent",
-            },
-          ],
-        },
-        {
-          icon: <BiSolidPurchaseTag size={15} />,
-          label: "Customer Order",
-          tMenuName: "customerorder",
-          children: [
-            {
-              route: "/customer-order",
-              icon: <BiSolidPurchaseTag size={13} />,
-              label: "CPO Registration",
-            },
-            {
-              route: "/po-pendency-report",
-              icon: <GrTasks size={13} />,
-              label: "CPO Pendency",
-            },
-            {
-              route: "/production-list",
-              icon: <Factory size={13} />,
-              label: "Production List",
-            },
-            {
-              route: "/dispatch-order",
-              icon: <FaTruckArrowRight size={13} />,
-              label: "Dispatch Order",
-            },
-          ],
-        },
-        {
-          icon: <ShoppingBag size={15} />,
-          label: "Purchase",
-          tMenuName: "purchaseorder",
-          children: [
-            {
-              route: "/purchase-order",
-              icon: <ShoppingBag size={13} />,
-              label: "Compilation",
-            },
-            {
-              route: "/purchase-order-approval",
-              icon: <CircleCheckBig size={13} />,
-              label: "Draft PO",
-            },
-            {
-              route: "/purchase-order-management",
-              icon: <CircleCheckBig size={13} />,
-              label: "PO Management",
-            },
-            {
-              route: "/purchase-order-pendency-report",
-              icon: <CircleCheckBig size={13} />,
-              label: "PO Pendency",
-            },
-          ],
-        },
-        {
-          icon: <Factory size={15} />,
-          label: "Production",
-          tMenuName: "production",
-          children: [
-            {
-              route: "/job-order",
-              icon: <BriefcaseBusiness size={13} />,
-              label: "Job Order",
-            },
-            {
-              route: "/job-work-register",
-              icon: <FaListAlt size={13} />,
-              label: "Job Work Register",
-            },
-            {
-              route: "/job-work-material-receipt-register",
-              icon: <FaCartFlatbed size={13} />,
-              label: "Job Work Mat. Receipt",
-            },
-            {
-              route: "/production-inward",
-              icon: <RiFolderReceivedFill size={13} />,
-              label: "Production Inward",
-            },
-          ],
-        },
-        {
-          icon: <IoMdListBox size={15} />,
-          label: "Master",
-          tMenuName: "master",
-          children: [
-            {
-              route: "/user-master",
-              icon: <FaUsers size={13} />,
-              label: "Users",
-            },
-            {
-              route: "/rm-master",
-              icon: <FaWarehouse size={13} />,
-              label: "RM Master",
-            },
-            {
-              route: "/uom-master",
-              icon: <FaWarehouse size={13} />,
-              label: "UOM Master",
-            },
-            {
-              route: "/sfg-master",
-              icon: <FaWarehouse size={13} />,
-              label: "SFG Master",
-            },
-            {
-              route: "/location-master",
-              icon: <FaLocationDot size={13} />,
-              label: "Location Master",
-            },
-            {
-              route: "/fg-master",
-              icon: <FaWarehouse size={13} />,
-              label: "FG Master",
-            },
-            {
-              route: "/vendor-master",
-              icon: <FaBuildingUser size={13} />,
-              label: "Vendor Master",
-            },
-            {
-              route: "/customer-master",
-              icon: <FaUsers size={13} />,
-              label: "Customer Master",
-            },
-            {
-              route: "/vertical-master",
-              icon: <FaBuildingUser size={13} />,
-              label: "Vertical Master",
-            },
-          ],
-        },
-      ];
+      { route: "/dashboard", icon: <RiDashboardHorizontalFill size={15} />, label: "Overview", exact: true },
+      {
+        icon: <BiSolidPurchaseTag size={15} />,
+        label: "Sales",
+        tMenuName: "sales",
+        children: [
+          { route: "/customer-order", icon: <BiSolidPurchaseTag size={13} />, label: "Sales Orders" },
+          { route: "/po-pendency-report", icon: <GrTasks size={13} />, label: "Order Tracker" },
+          { route: "/dispatch-order", icon: <FaTruckArrowRight size={13} />, label: "Deliveries" },
+        ],
+      },
+      {
+        icon: <ShoppingBag size={15} />,
+        label: "Procurement",
+        tMenuName: "procurement",
+        children: [
+          { route: "/purchase-order", icon: <ShoppingBag size={13} />, label: "Purchase Overview" },
+          { route: "/purchase-order-approval", icon: <CircleCheckBig size={13} />, label: "Draft Orders" },
+          { route: "/purchase-order-management", icon: <CircleCheckBig size={13} />, label: "Order Manager" },
+          { route: "/purchase-order-pendency-report", icon: <CircleCheckBig size={13} />, label: "Pending Deliveries" },
+        ],
+      },
+      {
+        icon: <MdInventory size={15} />,
+        label: "Stores",
+        tMenuName: "stores",
+        children: [
+          { route: "/stock-register", icon: <MdInventory size={13} />, label: "Stock Ledger" },
+          { route: "/stock-reconciliation", icon: <FaEdit size={13} />, label: "Stock Audit" },
+          { route: "/material-inward", icon: <RiFolderReceivedFill size={13} />, label: "Goods Receipt" },
+          { route: "/iqc", icon: <PackageCheck size={13} />, label: "Quality Check" },
+          { route: "/job-worker-stock-register", icon: <FaWarehouse size={13} />, label: "Vendor-held Stock" },
+          { route: "/vendor-item-inventory", icon: <FaWarehouse size={13} />, label: "Surplus Stock" },
+          { route: "/consumable-indent", icon: <FaWarehouse size={13} />, label: "Consumables" },
+        ],
+      },
+      {
+        icon: <Factory size={15} />,
+        label: "Manufacturing",
+        tMenuName: "manufacturing",
+        children: [
+          { route: "/production-list", icon: <Factory size={13} />, label: "Production Plans" },
+          { route: "/material-issue", icon: <Anvil size={13} />, label: "Material Requests" },
+          { route: "/material-issue-list", icon: <ListTree size={13} />, label: "Issue Log" },
+          { route: "/job-order", icon: <BriefcaseBusiness size={13} />, label: "Job Orders" },
+          { route: "/job-work-register", icon: <FaListAlt size={13} />, label: "Job Work Log" },
+          { route: "/job-work-material-receipt-register", icon: <FaCartFlatbed size={13} />, label: "Job Work Returns" },
+          { route: "/production-inward", icon: <RiFolderReceivedFill size={13} />, label: "Finished Receipts" },
+        ],
+      },
+      {
+        icon: <IoMdListBox size={15} />,
+        label: "Setup",
+        tMenuName: "setup",
+        children: [
+          { route: "/rm-master", icon: <FaWarehouse size={13} />, label: "Raw Materials" },
+          { route: "/sfg-master", icon: <FaWarehouse size={13} />, label: "Sub-Assemblies" },
+          { route: "/fg-master", icon: <FaWarehouse size={13} />, label: "Finished Goods" },
+          { route: "/uom-master", icon: <FaWarehouse size={13} />, label: "Units" },
+          { route: "/location-master", icon: <FaLocationDot size={13} />, label: "Locations" },
+          { route: "/vendor-master", icon: <FaBuildingUser size={13} />, label: "Suppliers" },
+          { route: "/customer-master", icon: <FaUsers size={13} />, label: "Clients" },
+          { route: "/vertical-master", icon: <FaBuildingUser size={13} />, label: "Business Units" },
+          { route: "/user-master", icon: <FaUsers size={13} />, label: "Team Members" },
+        ],
+      },
+    ];
 
     return baseItems
       .map((item) => {
@@ -453,9 +328,9 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
         )}
       </AnimatePresence>
 
-      <div className="flex flex-col h-full bg-gradient-to-b from-[#0b1b4d] via-[#0a2166] to-[#08153c] border-r border-white/10">
+      <div className="flex flex-col h-full bg-white border-r border-slate-200">
         <div
-          className={`flex items-center ${isCollapsed ? "justify-center" : "justify-between"} p-3 border-b border-white/10 bg-white`}
+          className={`flex items-center ${isCollapsed ? "justify-center" : "justify-between"} p-3 border-b border-slate-100 bg-white`}
         >
           {!isCollapsed && (
             <div className="flex items-center space-x-2">
@@ -545,7 +420,7 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
                             </span>
                           </div>
                           {!isCollapsed && (
-                            <span className="text-xs font-semibold whitespace-nowrap text-slate-100">
+                            <span className="text-[13px] font-semibold whitespace-nowrap text-slate-700">
                               {item.label}
                             </span>
                           )}
@@ -569,7 +444,7 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="mt-1 ml-4 pl-3 border-l border-white/15 space-y-0.5 overflow-hidden"
+                            className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-0.5 overflow-hidden"
                           >
                             {item.children.map((child, childIndex) => (
                               <motion.button
@@ -583,8 +458,8 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
                                   transition-all duration-150 text-xs
                                   ${
                                     activeRoute === child.route
-                                      ? "bg-sky-400/15 text-sky-300"
-                                      : "text-slate-300 hover:bg-white/5 hover:text-white"
+                                      ? "bg-blue-50 text-blue-700"
+                                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                                   }
                                 `}
                               >
@@ -605,8 +480,8 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
                                 <span
                                   className={`font-medium whitespace-nowrap ${
                                     activeRoute === child.route
-                                      ? "text-sky-300"
-                                      : "text-slate-300"
+                                      ? "text-blue-700"
+                                      : "text-slate-600"
                                   }`}
                                 >
                                   {child.label}
@@ -649,7 +524,7 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
                         </span>
                       </div>
                       {!isCollapsed && (
-                        <span className="text-xs font-semibold whitespace-nowrap text-slate-100">
+                        <span className="text-[13px] font-semibold whitespace-nowrap text-slate-700">
                           {item.label}
                         </span>
                       )}
@@ -662,7 +537,7 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
         </nav>
 
         {/* Sidebar Footer with Premium Design */}
-        <div className="p-3 border-t border-white/10 space-y-2.5">
+        <div className="p-3 border-t border-slate-100 space-y-2.5">
           {/* Logout Button with Premium Effects */}
           <motion.button
             whileHover={{ scale: 1.02, y: -1 }}
@@ -672,9 +547,9 @@ const Sidebar = ({ isOpen, isCollapsed, toggleSidebar, isMobile }) => {
             onMouseLeave={hideTooltip}
             className={`
               w-full flex items-center justify-center space-x-2 p-2.5
-              bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-xl
-              hover:from-sky-400 hover:to-blue-500 
-              transition-all duration-200 shadow-md hover:shadow-lg group
+              bg-slate-100 text-slate-700 rounded-xl border border-slate-200
+              hover:bg-slate-200 
+              transition-all duration-200 group
               relative overflow-hidden
               ${isCollapsed ? "px-2.5" : "px-3"}
             `}

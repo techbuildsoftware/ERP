@@ -203,7 +203,22 @@ const ProductionDetails = () => {
     );
   }
 
-  const { productionPlan, materialIssues, materialIssueHistory, jobOrders, materialInwards, productionInwards, summary } = data;
+  const productionPlan = data.productionPlan || data;
+  const materialIssues = Array.isArray(data.materialIssues) ? data.materialIssues : [];
+  const materialIssueHistory = Array.isArray(data.materialIssueHistory) ? data.materialIssueHistory : [];
+  const jobOrders = Array.isArray(data.jobOrders) ? data.jobOrders : [];
+  const materialInwards = {
+    purchase: Array.isArray(data.materialInwards?.purchase) ? data.materialInwards.purchase : [],
+    jobWork: Array.isArray(data.materialInwards?.jobWork) ? data.materialInwards.jobWork : [],
+  };
+  const productionInwards = Array.isArray(data.productionInwards) ? data.productionInwards : [];
+  const summary = {
+    productionQty: 0,
+    totalMaterialIssued: 0,
+    totalJobWorkIssued: 0,
+    totalMaterialInward: 0,
+    ...(data.summary || {}),
+  };
   const totalProductionInwardQty = productionInwards?.reduce((sum, item) => sum + (parseFloat(item.receivedQty) || 0), 0) || 0;
 
   return (
@@ -460,7 +475,7 @@ const ProductionDetails = () => {
                   <tr key={issue._id} className="border-b border-gray-100 hover:bg-red-50 transition-colors duration-200">
                     <td className="px-3 py-2">
                       <Link
-                        to={`/material-issue/${issue.productionPlanId?.productionId || "N/A"}/${issue._id}`}
+                        to={`/material-issue/${encodeURIComponent(issue.productionPlanId?.productionId || "N/A")}/${issue._id}`}
                         className="text-blue-600 hover:underline font-medium"
                       >
                         {issue.issueId}

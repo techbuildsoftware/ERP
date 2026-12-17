@@ -493,7 +493,7 @@ function DispatchOrder() {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-semibold text-red-600 flex items-center gap-2">
             <HiOutlineTruck size={20} />
-            <RedTextBadge label="Dispatch Orders" />
+            <RedTextBadge label="Deliveries" />
           </h1>
         </div>
 

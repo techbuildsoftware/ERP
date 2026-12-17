@@ -229,7 +229,7 @@ const MaterialIssuedList = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <Package size={20} />
-            <RedTextBadge label="Mat. Issued History" />
+            <RedTextBadge label="Issue Log" />
           </h1>
           <FaFilter
             size={18}

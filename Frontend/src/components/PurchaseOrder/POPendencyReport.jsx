@@ -134,7 +134,7 @@ function POPendencyReport() {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <FileText size={20} />
-            <RedTextBadge label="PO Pendency Report" />
+            <RedTextBadge label="Pending Deliveries" />
           </h1>
         </div>
 

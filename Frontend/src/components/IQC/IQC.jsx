@@ -125,7 +125,7 @@ const IQC = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <PackageCheck size={20} />
-            <RedTextBadge label="Incoming Quality Control (IQC)" />
+            <RedTextBadge label="Quality Check" />
           </h1>
           <div className="flex items-center gap-2 lg:hidden">
             <button

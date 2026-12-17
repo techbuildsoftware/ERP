@@ -163,7 +163,7 @@ const VendorItemInventory = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
             <FaWarehouse size={20} />
-            <RedTextBadge label="Vendor Excess Item Inventory" />
+            <RedTextBadge label="Surplus Stock" />
           </h1>
           <FaFilter
             size={18}

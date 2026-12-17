@@ -224,7 +224,7 @@ function POPendencyReport() {
         <div className="flex items-center justify-between w-full sm:w-auto shrink-0">
           <h1 className="text-xl font-semibold text-red-600 flex items-center gap-2">
             <MdOutlinePendingActions size={20} />
-            <RedTextBadge label="Customer Order Pendency Report" />
+            <RedTextBadge label="Order Tracker" />
           </h1>
           <FaFilter
             size={18}

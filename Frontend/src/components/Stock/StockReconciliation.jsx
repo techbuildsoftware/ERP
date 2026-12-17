@@ -413,7 +413,7 @@ function StockReconciliation() {
       {/* Centered Single Row Navigation */}
       <div className="flex flex-col sm:flex-row justify-between items-center bg-white p-2 rounded-lg shadow-sm border border-gray-200 mb-2 gap-3">
         <div className="flex items-center">
-          <RedTextBadge label="Stock Reconciliation" />
+          <RedTextBadge label="Stock Audit" />
         </div>
         
         <div className="flex-1 flex justify-center">

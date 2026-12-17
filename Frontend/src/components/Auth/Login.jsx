@@ -1,20 +1,24 @@
-import { useState } from "react";   
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import sideImage from "../../assets/circleLogoTp2.png";
-import logo from "../../assets/horLogo.jpeg";
-import { toast, ToastContainer } from "react-toastify";
+import logo from "../../assets/horLogoTp.png";
+import { toast } from "react-toastify";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { useTheme } from "../../context/ThemeContext";
-import { HiEye, HiEyeOff } from "react-icons/hi";
+import { HiEye, HiEyeOff, HiOutlineUser, HiOutlineLockClosed, HiArrowRight, HiCheckCircle, HiOutlineExclamation } from "react-icons/hi";
+import mark from "../../assets/mark.png";
 import Loader from "../Universal/Loader";
-import ButtonLoader from "../Universal/ButtonLoader";
 import { canAccessRoute } from "../../utils/rolePermissions";
+
+// Demo credentials are fixed for this showcase build.
+const DEMO_ID = "admin";
+const DEMO_PASS = "admin";
+
+const BARS = [38, 62, 48, 78, 58, 90, 70];
+const FEATURES = ["Real-time RM, SFG & FG stock", "Orders to dispatch in one flow", "Production & job-work tracking"];
 
 const Login = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,362 +28,244 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
-
-    const loginData = {
-      login: email,
-      pswd: password,
-    };
-
     try {
-      const response = await axios.post(
-        `${backendUrl}/api/users/login`,
-        loginData,
-      );
-
-      if (response.data) {
+      const response = await axios.post(`${backendUrl}/api/users/login`, {
+        login: DEMO_ID,
+        pswd: DEMO_PASS,
+      });
+      if (response.data?.token) {
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("role", response.data.role);
         localStorage.setItem("username", response.data.name || "User");
-
-        navigate(
-          canAccessRoute(response.data.role, "/dashboard")
-            ? "/dashboard"
-            : "/login",
-        );
+        navigate(canAccessRoute(response.data.role, "/dashboard") ? "/dashboard" : "/login");
         toast.success("Login Successful");
       } else {
-        setError(response.data.message || "Invalid credentials");
+        setError(response.data?.message || "Invalid credentials");
       }
     } catch (err) {
-      setError("An error occurred. Please try again later.");
+      setError("Unable to sign in right now. Please try again.");
       console.error(err);
     } finally {
       setIsLoading(false);
     }
   };
 
+  const fieldCls =
+    "w-full pl-10 pr-10 py-3 rounded-lg border border-slate-200 bg-slate-100 text-slate-700 text-sm cursor-not-allowed select-none focus:outline-none";
+
   return (
-    <div className="min-h-screen flex w-full bg-gray-50">
+    <div className="min-h-screen flex w-full bg-slate-100">
       <Loader loading={isLoading} />
 
-      {/* Left Section - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 h-screen relative items-center justify-center bg-gradient-to-br from-red-800 via-red-700 to-red-600 overflow-hidden">
-        {/* Pattern overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.1)_1px,transparent_0)] bg-[length:40px_40px]"></div>
+      {/* Left – brand + animated preview */}
+      <div className="hidden lg:flex lg:w-[58%] h-screen relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-sky-50">
+        <motion.div
+          className="absolute -top-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-blue-200/50 blur-3xl"
+          animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute bottom-[-6rem] right-[-4rem] h-[30rem] w-[30rem] rounded-full bg-sky-200/50 blur-3xl"
+          animate={{ x: [0, -50, 0], y: [0, -50, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage: "linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+          }}
+          animate={{ backgroundPosition: ["0px 0px", "44px 44px"] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+        />
 
-        {/* Side accent */}
-        <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-white/40 via-white/20 to-transparent"></div>
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="absolute top-6 right-6 z-20 bg-white rounded-xl shadow-md border border-slate-200 px-4 py-2.5"
+        >
+          <img src={logo} alt="BuildSoftware" className="h-9 w-auto" />
+        </motion.div>
 
-        <div className="text-center flex flex-col items-center px-12 relative z-10">
-          {/* Logo with badge */}
-          <div className="relative mb-10">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.6, type: "spring" }}
+        <div className="relative z-10 flex flex-col justify-center w-full px-14 xl:px-20 gap-8">
+          <div>
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-blue-700 bg-blue-100/70 border border-blue-200 rounded-full px-3 py-1"
             >
-              <img
-                src={sideImage}
-                alt="Company Logo"
-                className="w-48 h-48 rounded-full bg-white p-6 shadow-2xl border-4 border-white/20"
-              />
-            </motion.div>
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> BuildSoftware ERP
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.7 }}
+              className="mt-4 text-4xl xl:text-[44px] font-bold text-slate-800 leading-[1.12]"
+            >
+              Every order, stock and batch.
+              <br />
+              <span className="text-blue-600">One clear workspace.</span>
+            </motion.h1>
+            <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-5 space-y-2">
+              {FEATURES.map((f) => (
+                <li key={f} className="flex items-center gap-2 text-slate-600 text-sm">
+                  <HiCheckCircle className="text-blue-500" size={18} /> {f}
+                </li>
+              ))}
+            </motion.ul>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="max-w-lg"
-          >
-            <h3 className="text-3xl font-bold text-white mb-6">
-              Enterprise Portal
-            </h3>
-
-            <p className="text-lg text-white/90 leading-relaxed mb-10">
-              Access your business dashboard with enterprise-grade security and
-              performance. All your tools in one unified platform.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="w-full lg:w-1/2 h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-gray-50 to-white relative">
-        <div className="w-full max-w-md flex-1 flex flex-col justify-center">
-          {/* Login Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-white rounded-3xl p-8 md:p-10 border border-gray-100"
-          >
-            <div className="flex justify-center mb-8 lg:hidden">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <img
-                  src={sideImage}
-                  alt="Logo"
-                  className="w-28 h-28 rounded-full bg-gradient-to-br from-white to-gray-50 p-4 shadow-xl border-4 border-white"
-                />
-              </motion.div>
-            </div>
-            {/* Header */}
-            <div className="text-center mb-10">
-              <h1 className="text-xl font-bold text-gray-900 mb-3">
-                Welcome Back
-              </h1>
-              <p className="text-gray-600 text-xs">
-                Enter your credentials to access your account
-              </p>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Email Field */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-gray-800 mb-3"
-                >
-                  <div className="flex items-center">
-                    <svg
-                      className="w-4 h-4 mr-2 text-gray-500"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                      />
-                    </svg>
-                    Email or Username
-                  </div>
-                </label>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg
-                      className="w-5 h-5 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                  </div>
-                  <input
-                    type="text"
-                    id="email"
-                    placeholder="Enter email or username"
-                    value={email}
-                    required
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200 placeholder-gray-400 bg-gray-50/50 hover:bg-white group-hover:border-gray-300"
-                    disabled={isLoading}
-                  />
-                </div>
-              </div>
-
-              {/* Password Field */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <label
-                    htmlFor="password"
-                    className="block text-sm font-semibold text-gray-800"
-                  >
-                    <div className="flex items-center">
-                      <svg
-                        className="w-4 h-4 mr-2 text-gray-500"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                        />
-                      </svg>
-                      Password
-                    </div>
-                  </label>
-                  <Link
-                    to="/forgot-password"
-                    className="text-sm font-medium text-red-600 hover:text-red-700 transition-colors flex items-center"
-                  >
-                    <svg
-                      className="w-4 h-4 mr-1"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
-                      />
-                    </svg>
-                    Forgot password?
-                  </Link>
-                </div>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg
-                      className="w-5 h-5 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                      />
-                    </svg>
-                  </div>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    id="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    required
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200 placeholder-gray-400 bg-gray-50/50 hover:bg-white group-hover:border-gray-300"
-                    disabled={isLoading}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none"
-                  >
-                    {showPassword ? (
-                      <HiEyeOff className="w-5 h-5" />
-                    ) : (
-                      <HiEye className="w-5 h-5" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Error Message */}
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-gradient-to-r from-red-50 to-red-50/50 border border-red-200 rounded-xl"
-                >
-                  <p className="text-sm text-red-700 flex items-center">
-                    <svg
-                      className="w-5 h-5 mr-3 flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                    {error}
-                  </p>
-                </motion.div>
-              )}
-
-              {/* Remember Me Checkbox */}
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="remember"
-                  className="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500"
-                />
-                <label
-                  htmlFor="remember"
-                  className="ml-2 text-sm text-gray-700"
-                >
-                  Remember me for 30 days
-                </label>
-              </div>
-
-              {/* Submit Button */}
-              <motion.button
-                type="submit"
-                disabled={isLoading}
-                className="w-full bg-gradient-to-r from-red-600 via-red-500 to-red-600 text-white py-2.5 rounded-xl font-semibold hover:shadow-xl focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-300 shadow-lg hover:shadow-red-200 disabled:opacity-70 disabled:cursor-not-allowed group"
-                whileHover={{ scale: isLoading ? 1 : 1.02 }}
-                whileTap={{ scale: isLoading ? 1 : 0.98 }}
-              >
-                {isLoading ? (
-                  <span className="flex items-center justify-center">
-                    <ButtonLoader className="mr-3 text-white" />
-                    Authenticating...
-                  </span>
-                ) : (
-                  <span className="flex items-center justify-center">
-                    Sign In
-                    <svg
-                      className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 7l5 5m0 0l-5 5m5-5H6"
-                      />
-                    </svg>
-                  </span>
-                )}
-              </motion.button>
-            </form>
-          </motion.div>
-        </div>
-
-        {/* Footer */}
-        <footer className="bg-white text-black py-2 sm:p-3 text-center sm:text-right mt-auto m-2 rounded-md w-full">
-          <p className="text-sm">
-            Designed with ❤️ and crafted with care by Team{" "}
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-yellow-500 font-bold block sm:inline hover:text-yellow-600"
+          {/* animated product preview */}
+          <div className="relative max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="rounded-2xl bg-white border border-slate-200 shadow-[0_30px_60px_-20px_rgba(30,64,175,0.25)] overflow-hidden"
             >
-              BUILDSOFTWARE 
-            </a>
-             <i className="text-xs"> - Your Business Automation Partner</i>
-          </p>
-        </footer>
+              <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-slate-100 bg-slate-50">
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="ml-3 text-[11px] text-slate-400">Dashboard · Overview</span>
+              </div>
+              <div className="p-4 space-y-4">
+                <div className="grid grid-cols-3 gap-3">
+                  {[["Open orders", "8", "bg-blue-50 border-blue-100 text-blue-700"], ["In production", "5", "bg-indigo-50 border-indigo-100 text-indigo-700"], ["Dispatched", "24", "bg-emerald-50 border-emerald-100 text-emerald-700"]].map(([l, v, c], i) => (
+                    <motion.div
+                      key={l}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.8 + i * 0.12 }}
+                      className={`rounded-lg border px-3 py-2 ${c}`}
+                    >
+                      <p className="text-[10px] uppercase tracking-wider opacity-70">{l}</p>
+                      <p className="text-xl font-bold">{v}</p>
+                    </motion.div>
+                  ))}
+                </div>
+                <div className="rounded-lg border border-slate-100 p-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-xs font-semibold text-slate-700">Order value · last 7 months</p>
+                    <span className="text-[10px] text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">+12.4%</span>
+                  </div>
+                  <div className="flex items-end gap-2 h-24">
+                    {BARS.map((h, i) => (
+                      <motion.div
+                        key={i}
+                        className="flex-1 rounded-t bg-gradient-to-t from-blue-500 to-sky-300"
+                        initial={{ height: 0 }}
+                        animate={{ height: [`${h * 0.55}%`, `${h}%`, `${h * 0.7}%`, `${h}%`] }}
+                        transition={{ duration: 6, delay: 1 + i * 0.1, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  {[["POR-008 · Control Cabinet", 72], ["POR-007 · Metering Unit", 45]].map(([t, p], i) => (
+                    <div key={t}>
+                      <div className="flex justify-between text-[11px] text-slate-600 mb-1">
+                        <span>{t}</span>
+                        <span>{p}%</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <motion.div
+                          className="h-full rounded-full bg-indigo-400"
+                          initial={{ width: 0 }}
+                          animate={{ width: `${p}%` }}
+                          transition={{ delay: 1.2 + i * 0.2, duration: 1.4, ease: "easeOut" }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="absolute -right-8 -top-5 bg-white rounded-xl border border-slate-200 shadow-lg px-3 py-2 flex items-center gap-2"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <span className="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><HiCheckCircle size={16} /></span>
+              <span className="text-[11px] leading-tight"><b className="text-slate-800">Dispatch complete</b><br /><span className="text-slate-500">POR-004 delivered</span></span>
+            </motion.div>
+            <motion.div
+              className="absolute -left-8 -bottom-5 bg-white rounded-xl border border-slate-200 shadow-lg px-3 py-2 flex items-center gap-2"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+            >
+              <span className="h-7 w-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center"><HiOutlineExclamation size={16} /></span>
+              <span className="text-[11px] leading-tight"><b className="text-slate-800">Low stock</b><br /><span className="text-slate-500">3 items below limit</span></span>
+            </motion.div>
+          </div>
+        </div>
       </div>
 
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-      />
+      {/* Right – sign in */}
+      <div className="w-full lg:w-[42%] flex flex-col items-center justify-center px-6 py-10 bg-gradient-to-b from-slate-50 to-slate-100">
+        <img src={logo} alt="BuildSoftware" className="lg:hidden h-10 mb-8" />
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55 }}
+          className="w-full max-w-[400px] bg-white rounded-2xl border border-slate-200 shadow-[0_25px_60px_-20px_rgba(15,23,42,0.25)] p-8"
+        >
+          <div className="flex items-center gap-3">
+            <img src={mark} alt="" className="h-11 w-11 rounded-xl border border-slate-200 p-1.5 bg-white" />
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 leading-tight">Welcome back</h2>
+              <p className="text-xs text-slate-500">Sign in to your BuildSoftware workspace</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">User ID</label>
+              <div className="relative">
+                <HiOutlineUser className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input type="text" value={DEMO_ID} readOnly tabIndex={-1} className={fieldCls} />
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-medium text-slate-600">Password</label>
+                <Link to="/forgot-password" className="text-xs text-blue-600 hover:text-blue-800">Forgot password?</Link>
+              </div>
+              <div className="relative">
+                <HiOutlineLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input type={showPassword ? "text" : "password"} value={DEMO_PASS} readOnly tabIndex={-1} className={fieldCls} />
+                <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Toggle password visibility">
+                  {showPassword ? <HiEyeOff size={18} /> : <HiEye size={18} />}
+                </button>
+              </div>
+            </div>
+
+            {error && <p className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2">{error}</p>}
+
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              type="submit"
+              disabled={isLoading}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white text-sm font-semibold shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/30 transition-shadow disabled:opacity-60"
+            >
+              {isLoading ? "Signing in…" : "Sign in"}
+              {!isLoading && <HiArrowRight size={16} />}
+            </motion.button>
+          </form>
+
+          <div className="mt-6 flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+            <span className="shrink-0 font-semibold text-slate-700">Demo</span>
+            <span className="font-mono text-slate-800 bg-white border border-slate-200 rounded px-1.5 py-0.5">{DEMO_ID}</span>
+            <span>/</span>
+            <span className="font-mono text-slate-800 bg-white border border-slate-200 rounded px-1.5 py-0.5">{DEMO_PASS}</span>
+            <span className="ml-auto text-slate-400">pre-filled</span>
+          </div>
+        </motion.div>
+        <p className="mt-8 text-xs text-slate-400">© 2026 BuildSoftware · Custom Software. Built for You.</p>
+      </div>
     </div>
   );
 };

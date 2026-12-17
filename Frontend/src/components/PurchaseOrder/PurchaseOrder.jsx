@@ -879,7 +879,7 @@ function PurchaseOrder() {
         <div className="flex items-center justify-between w-full lg:w-auto">
         <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <ShoppingCart size={18} />
-            <RedTextBadge label="Material Compilation Sheet" />
+            <RedTextBadge label="Purchase Overview" />
           </h1>
           <FaFilter
             size={16}
@@ -984,10 +984,10 @@ function PurchaseOrder() {
           <thead className="bg-gray-200 text-gray-800 font-semibold text-xs sticky top-0 z-40 shadow-sm">
             <tr>
               {[
-                { name: "#", class: "sticky left-0 z-50 bg-gray-200 border-r border-gray-300 w-[40px] min-w-[40px]" },
-                { name: "SKU Code", class: "sticky left-[40px] z-50 bg-gray-200 border-r border-gray-300 w-[90px] min-w-[90px]" },
-                { name: "Item Name", class: "sticky left-[130px] z-50 bg-gray-200 border-r border-gray-300 w-[180px] min-w-[180px]" },
-                { name: "Description", class: "sticky left-[310px] z-50 bg-gray-200 border-r border-gray-300 w-[200px] min-w-[200px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]" },
+                { name: "#", class: "sticky left-0 z-50 bg-gray-200 border-r border-gray-300 w-[60px] min-w-[60px]" },
+                { name: "SKU Code", class: "sticky left-[60px] z-50 bg-gray-200 border-r border-gray-300 w-[100px] min-w-[100px]" },
+                { name: "Item Name", class: "sticky left-[160px] z-50 bg-gray-200 border-r border-gray-300 w-[190px] min-w-[190px]" },
+                { name: "Description", class: "sticky left-[350px] z-50 bg-gray-200 border-r border-gray-300 w-[240px] min-w-[240px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]" },
                 { name: "Short Stk.", class: "whitespace-nowrap" },
                 { name: "Stk. Uom", class: "whitespace-nowrap" },
                 { name: "Pur. Qty.", class: "whitespace-nowrap" },
@@ -1020,16 +1020,16 @@ function PurchaseOrder() {
                   key={`${item._inventoryId}-${item.SKU_Code}`}
                   className="group text-xs border-b divide-x divide-gray-200 text-gray-700 border-gray-200 bg-white hover:bg-red-50"
                 >
-                  <td className="px-2 py-1 font-medium text-gray-700 sticky left-0 z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[40px] min-w-[40px]">
+                  <td className="px-2 py-1 font-medium text-gray-700 sticky left-0 z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[60px] min-w-[60px]">
                     {(currentPage - 1) * itemsPerPage + index + 1}
                   </td>
-                  <td className="px-2 py-1 font-bold text-gray-800 sticky left-[40px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[90px] min-w-[90px] whitespace-normal break-words leading-tight">
+                  <td className="px-2 py-1 font-bold text-gray-800 sticky left-[60px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[100px] min-w-[100px] whitespace-normal break-words leading-tight">
                     {item.SKU_Code}
                   </td>
-                  <td className="px-2 py-1 sticky left-[130px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[180px] min-w-[180px] whitespace-normal break-words leading-tight">
+                  <td className="px-2 py-1 sticky left-[160px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[190px] min-w-[190px] whitespace-normal break-words leading-tight">
                     {item.itemName || "-"}
                   </td>
-                  <td className="px-2 py-1 sticky left-[310px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[200px] min-w-[200px] whitespace-normal break-words leading-tight shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                  <td className="px-2 py-1 sticky left-[350px] z-20 bg-white group-hover:bg-red-50 border-r border-gray-200 w-[240px] min-w-[240px] whitespace-normal break-words leading-tight shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
                     {item.description || "-"}
                   </td>
 

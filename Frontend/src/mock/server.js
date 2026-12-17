@@ -563,14 +563,58 @@ route("GET", "/purchaseOrders/production-details/:planId", ({ params }) => {
   const plan = byId(db.productionPlans, params.planId);
   if (!plan) throw new HttpError(404, "Production plan not found");
   const item = byId(db.items, plan.itemId);
-  return ok({
-    productionPlan: plan,
-    po: populatePO(byId(db.purchaseOrders, plan.poId) || {}),
-    item: item ? expandItem(item) : null,
-    jobOrders: db.jobOrders.filter((j) => j.productionId === plan.productionId),
-    materialIssues: [],
-    hasProductionActivity: false,
+  const po = byId(db.purchaseOrders, plan.poId) || {};
+  const customer = byId(db.customers, po.customer) || db.customers.find((c) => c.customerName === plan.customer) || {};
+  const uomName = (u) => (u && typeof u === "object" ? u.unitName || u.name : u) || "Nos";
+  const qty = Number(plan.productionQty) || 0;
+  const components = ((item && item.components) || []).map((c) => {
+    const child = byId(db.items, c.consumedId || c.consumed?._id) || {};
+    return {
+      SKU_Code: child.SKU_Code,
+      itemName: child.itemName,
+      type: child.type,
+      requiredQty: Number((Number(c.quantity || 0) * qty).toFixed(2)),
+      itemDetails: { SKU_Code: child.SKU_Code, itemName: child.itemName, type: child.type, uom: uomName(child.uom) },
+    };
+  });
+  const compIds = new Set(((item && item.components) || []).map((c) => c.consumedId));
+  const purchase = db.materialInwards
+    .filter((m) => (m.items || []).some((i) => compIds.has(i.itemId)))
+    .slice(0, 3)
+    .map((m) => ({ ...m, inwardNo: m.grnNo, date: m.receivedAt, createdAt: m.receivedAt }));
+  const jobOrders = db.jobOrders
+    .filter((j) => j.productionId === plan.productionId)
+    .map((j) => ({ ...j, vendor: { companyName: j.vendor } }));
+  const productionPlan = {
     ...plan,
+    poId: { _id: po._id, porNo: plan.porNo, customer: { customerName: customer.customerName || plan.customer } },
+    itemDetails: { SKU_Code: plan.itemCode, itemName: plan.itemName, type: plan.itemType },
+    itemInfo: { SKU_Code: plan.itemCode, itemName: plan.itemName, type: plan.itemType },
+    components,
+  };
+  const materialIssues = plan.status === "Planned" ? [] : [{
+    _id: plan._id,
+    issueId: `ISS-${String(plan.productionId).split("/").pop()}`,
+    productionPlanId: { _id: plan._id, productionId: plan.productionId },
+    SKU_Code: plan.itemCode,
+    itemName: plan.itemName,
+    type: plan.itemType || "FG",
+    status: plan.status,
+    createdAt: plan.createdAt,
+  }];
+  return ok({
+    productionPlan,
+    materialIssues,
+    materialIssueHistory: [],
+    jobOrders,
+    materialInwards: { purchase, jobWork: [] },
+    productionInwards: [],
+    summary: {
+      productionQty: qty,
+      totalMaterialIssued: materialIssues.length ? components.reduce((s, c) => s + c.requiredQty, 0) : 0,
+      totalJobWorkIssued: jobOrders.reduce((s, j) => s + (j.items || []).reduce((x, i) => x + (Number(i.issuedQty ?? i.quantity ?? i.qty) || 0), 0), 0),
+      totalMaterialInward: purchase.reduce((s, m) => s + (m.items || []).reduce((x, i) => x + (Number(i.receivedQty ?? i.quantity ?? i.qty) || 0), 0), 0),
+    },
   });
 });
 route("GET", "/purchaseOrders/production-plan/:planId/can-cancel", ({ params }) => {

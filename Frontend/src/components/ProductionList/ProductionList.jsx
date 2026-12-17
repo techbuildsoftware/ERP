@@ -129,7 +129,7 @@ const ProductionList = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2 text-red-600">
             <Factory size={20} />
-            <RedTextBadge label="Production List" />
+            <RedTextBadge label="Production Plans" />
           </h1>
           <FaFilter
             size={18}

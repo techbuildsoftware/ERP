@@ -1,4 +1,5 @@
 import { StrictMode } from "react";
+import AppErrorBoundary from "./components/Layout/AppErrorBoundary";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
@@ -10,7 +11,9 @@ installMockBackend();
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <AppErrorBoundary>
+        <App />
+      </AppErrorBoundary>
     </ThemeProvider>
   </StrictMode>
 );

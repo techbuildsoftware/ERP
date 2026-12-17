@@ -126,7 +126,7 @@ const JobWorkRegister = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
             <BriefcaseBusiness size={20} />
-            <RedTextBadge label="Job Work Register" />
+            <RedTextBadge label="Job Work Log" />
           </h1>
           <FaFilter
             size={18}

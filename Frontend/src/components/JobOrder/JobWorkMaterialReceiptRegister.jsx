@@ -68,7 +68,7 @@ const JobWorkMaterialReceiptRegister = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
             <FaCartFlatbed size={20} />
-            <RedTextBadge label="Job Work Material Receipt Register" />
+            <RedTextBadge label="Job Work Returns" />
           </h1>
           <FaFilter
             size={18}

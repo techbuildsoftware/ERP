@@ -107,7 +107,7 @@ const JobWorkMaterialIssueRegister = () => {
         <div className="flex items-center justify-between w-full lg:w-auto">
           <h1 className="text-xl font-bold flex items-center gap-2">
             <FaBoxOpen size={20} />
-            <RedTextBadge label="Job Work Material Issue Register" />
+            <RedTextBadge label="Job Work Issues" />
           </h1>
           <FaFilter
             size={18}

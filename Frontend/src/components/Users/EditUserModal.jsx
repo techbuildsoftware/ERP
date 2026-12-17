@@ -84,9 +84,9 @@ const EditUserModal = ({ user, onClose, onSubmit }) => {
               required
             >
               <option value="">Select Role</option>
-              {selectableRoles.map((role) => (
+              {Array.from(new Set([...selectableRoles, formData.role].filter(Boolean))).map((role) => (
                 <option key={role} value={role}>
-                  {ROLE_LABELS[role]}
+                  {ROLE_LABELS[role] || role}
                 </option>
               ))}
             </select>
