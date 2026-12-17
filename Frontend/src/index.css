@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+html {
+  font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+}
+
+@theme {
+  /* BuildSoftware brand palette - remaps the legacy red/orange utilities app-wide */
+  --color-red-50: #eff6ff;
+  --color-red-100: #dbeafe;
+  --color-red-200: #bfdbfe;
+  --color-red-300: #93c5fd;
+  --color-red-400: #4aa8ff;
+  --color-red-500: #1e7bff;
+  --color-red-600: #1457f5;
+  --color-red-700: #0f45d6;
+  --color-red-800: #0d36a8;
+  --color-red-900: #0b2a7a;
+  --color-red-950: #081a4d;
+  --color-orange-400: #38bdf8;
+  --color-orange-500: #0aa4ff;
+  --color-orange-600: #0284c7;
+  --color-orange-700: #0369a1;
+  --color-orange-50: #f0f9ff;
+  --color-orange-100: #e0f2fe;
+  --color-orange-200: #bae6fd;
+  --color-yellow-400: #38bdf8;
+  --color-yellow-500: #0aa4ff;
+  --color-yellow-600: #0284c7;
+  /* ----------------------------------------
+     PRIMARY – Yellow / Gold
+     ---------------------------------------- */
+  --color-primary-50: oklch(97% 0.03 75);
+  --color-primary-100: oklch(94% 0.05 75);
+  --color-primary-200: oklch(89% 0.07 75);
+  --color-primary-300: oklch(83% 0.1 75);
+  --color-primary-400: oklch(78% 0.12 75);
+  --color-primary-500: #0aa4ff;
+  --color-primary-600: oklch(67% 0.14 75);
+  --color-primary-700: oklch(60% 0.12 75);
+  --color-primary-800: oklch(52% 0.1 75);
+  --color-primary-900: oklch(45% 0.08 75);
+  --color-primary-950: oklch(30% 0.05 75);
+
+  /* ----------------------------------------
+     SECONDARY – Navy / Charcoal
+     ---------------------------------------- */
+  --color-secondary-50: oklch(96% 0.005 255);
+  --color-secondary-100: oklch(90% 0.01 255);
+  --color-secondary-200: oklch(82% 0.015 255);
+  --color-secondary-300: oklch(72% 0.02 255);
+  --color-secondary-400: oklch(62% 0.025 255);
+  --color-secondary-500: oklch(52% 0.03 255); /* Base NAVY (#2C333A) */
+  --color-secondary-600: oklch(45% 0.03 255);
+  --color-secondary-700: oklch(38% 0.025 255);
+  --color-secondary-800: oklch(30% 0.02 255);
+  --color-secondary-900: oklch(24% 0.015 255);
+  --color-secondary-950: oklch(15% 0.01 255);
+
+  --color-accent: #192a53;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  font-family: "Inter", "Roboto", sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table,
+thead,
+tbody,
+th,
+td,
+tr {
+  font-size: 11px;
+}
+
+td, th {
+  padding: 4px 8px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+
+  align-items: center;
+  padding: 8px;
+  background-color: var(--color-secondary-50);
+  border-radius: 4px;
+}
+
+/* Make table row hover cover full width */
+tr:hover td {
+  background-color: #eff6ff;
+}
+
+.stat-cards-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  /* hide scrollbar */
+  scrollbar-width: none;
+}
+.stat-cards-row::-webkit-scrollbar {
+  display: none;
+}
+.stat-cards-row > * {
+  flex: 1;
+  min-width: 200px;
+}
